@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>サイコロ神社の豪運猫｜和風アーケード確率勝負</title>
+    <meta name="description" content="高校情報I 第6章『確率的モデルとシミュレーション』を和風アーケード勝負UIで完全体験！乱数変換・配列カウンター・サイコロ2個の和と大数の法則・1%×100連ガチャの罠・モンテカルロ法円周率推計・共通テスト昇進試験8問。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=JetBrains+Mono:wght@600;800&family=M+PLUS+Rounded+1c:wght@500;700;800;900&family=Shippori+Mincho:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./lego-base.css">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <!-- 漆黒＆金箔 鳥居アーケードヘッダー -->
+    <header class="app-header">
+        <div class="torii-ribbon" aria-hidden="true">侍魂・電脳サイコロ神社 // SAMURAI PROBABILITY DUEL — CHAPTER 6</div>
+        <div class="header-inner">
+            <div class="brand-area">
+                <span class="brand-badge">六章・真剣勝負</span>
+                <span class="brand-title">⛩️ サイコロ神社の豪運猫</span>
+            </div>
+            <div class="header-controls">
+                <button type="button" id="btn-home" class="ctrl-btn">⛩️ 表紙</button>
+                <button type="button" id="btn-tora" class="ctrl-btn tora-btn">📜 虎の巻</button>
+                <button type="button" id="btn-bgm" class="ctrl-btn" aria-pressed="false">🎵 BGM: OFF</button>
+                <button type="button" id="btn-se" class="ctrl-btn is-on" aria-pressed="true">🔊 SE: ON</button>
+            </div>
+        </div>
+
+        <!-- サムスピ風「豪運（怒り）ゲージ」＋ 五番勝負ステッパー -->
+        <div class="rage-hud-strip" aria-label="豪運ゲージと連勝ステータス">
+            <div class="rage-meter-block">
+                <span class="rage-label" id="rage-label">🔥 豪運（怒）</span>
+                <div class="rage-track">
+                    <div class="rage-fill" id="rage-fill" style="width:0%"></div>
+                </div>
+                <span class="rage-pct" id="rage-pct">0%</span>
+            </div>
+            <div class="rage-stats-right">
+                <span class="duel-chip" id="duel-rank-chip">位：見習い猫</span>
+                <span class="duel-chip combo" id="duel-combo-chip">連撃 0</span>
+            </div>
+        </div>
+
+        <nav class="stepper-bar" id="shrine-stepper" aria-label="祈祷ラボ進行度">
+            <button type="button" class="step-pill active" data-step="shrine1">壱 🎲 乱数＆配列</button>
+            <button type="button" class="step-pill" data-step="shrine2" disabled>弐 📊 和＆大数の法則</button>
+            <button type="button" class="step-pill" data-step="shrine3" disabled>参 🎁 ガチャの罠</button>
+            <button type="button" class="step-pill" data-step="shrine4" disabled>肆 🎯 モンテカルロπ</button>
+            <button type="button" class="step-pill" data-step="shrine5" disabled>伍 🎓 昇進試験8問</button>
+        </nav>
+    </header>
+
+    <!-- 筆文字「一閃！／勝負あり！」横斬り＆朱印カットイン演出 -->
+    <div id="goshuin-overlay" class="goshuin-overlay" aria-hidden="true">
+        <div class="slash-banner">
+            <div class="slash-sub" id="goshuin-sub">奥義発動</div>
+            <div class="slash-main" id="goshuin-label">一閃！祈祷成就</div>
+            <div class="goshuin-seal">豪運<br>認定</div>
+        </div>
+    </div>
+
+    <main class="app-main">
+        <!-- ========== タイトル画面（PC 1280×800 1画面収まり・サムスピ和風筐体） ========== -->
+        <section id="screen-title" class="screen active">
+            <div class="shrine-card title-cabinet">
+                <div class="title-marquee">
+                    <span>⚔️ 確率五番勝負 // 情報I 第6章</span>
+                    <span>壱クレジット // FREE PLAY</span>
+                </div>
+
+                <div class="title-head">
+                    <h1>サイコロ神社の豪運猫</h1>
+                    <p class="title-sub">乱数配列・大数の法則・ガチャ余事象・モンテカルロ法 π ―― 統計の刃で確率の罠を一閃せよ！</p>
+                </div>
+
+                <div class="title-split">
+                    <div class="hero-banner-wrap">
+                        <img src="./hero_shrine.jpg" alt="電脳サイコロ神社 白猫宮司とだいこん巫女">
+                        <div class="hero-overlay-tag">⛩️ 確率的モデル：乱数・大数の法則・ガチャ・π推計</div>
+                    </div>
+
+                    <div class="title-info-col">
+                        <div class="duo-intro">
+                            <div class="char-bubble">
+                                <img class="char-avatar" src="./avatar_guji.jpg" alt="白猫宮司">
+                                <div>
+                                    <div class="char-name">⛩️ 白猫宮司（定時でコタツに帰りたい）</div>
+                                    <p class="char-line">サイコロ1万回も円周率も全部コンピュータに任せて、熱い甘酒を飲んで寝るニャ…</p>
+                                </div>
+                            </div>
+                            <div class="char-bubble miko">
+                                <img class="char-avatar" src="./avatar_daikon.jpg" alt="だいこん巫女">
+                                <div>
+                                    <div class="char-name">🥬 だいこん巫女（虚無顔の確率オタク）</div>
+                                    <p class="char-line">「1%×100連なら絶対当たる！」って騒ぐ参拝客に、余事象の現実を突きつける大根…</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="phase-map-grid">
+                            <div class="phase-map-item"><span>🎲</span>壱ノ祈祷<br>乱数＆配列</div>
+                            <div class="phase-map-item"><span>📊</span>弐ノ祈祷<br>和＆大数</div>
+                            <div class="phase-map-item"><span>🎁</span>参ノ祈祷<br>ガチャ罠</div>
+                            <div class="phase-map-item"><span>🎯</span>肆ノ祈祷<br>円周率 π</div>
+                            <div class="phase-map-item"><span>🎓</span>伍ノ決戦<br>昇進8問</div>
+                        </div>
+
+                        <div class="btn-row">
+                            <button type="button" id="btn-start-game" class="btn-primary pulse-cta">⚔️ 勝負開始！豪運祈祷へ（壱ノ祈祷）</button>
+                            <button type="button" id="btn-title-tora" class="btn-secondary">📜 先に虎の巻を見る</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 祈祷①：乱数変換 ＆ 配列カウンター実験（DNCL基礎） ========== -->
+        <section id="screen-shrine1" class="screen">
+            <div class="shrine-card">
+                <div class="phase-head">
+                    <span class="phase-tag">壱ノ勝負 // SHRINE 01</span>
+                    <h2 class="phase-title">乱数生成 ＆ 出目カウンター配列（DNCL・表計算）</h2>
+                    <span class="phase-sub-badge" id="s1-sub-badge">STEP 1/2：配列トレース実験</span>
+                </div>
+
+                <div class="talk-strip" id="s1-talk">
+                    <img id="s1-avatar" src="./avatar_guji.jpg" alt="白猫宮司">
+                    <div>
+                        <div class="talk-meta" id="s1-speaker">⛩️ 白猫宮司</div>
+                        <p class="talk-text" id="s1-line">サイコロを振って配列 <code>度数[1]〜度数[6]</code> に記録するニャ！添字 <code>0</code> をわざと空けて<strong>要素数7</strong>にするのが共通テストの超定番テクニックだニャ！</p>
+                    </div>
+                </div>
+
+                <div class="two-col">
+                    <div class="panel-box">
+                        <div class="dice-stage">
+                            <div class="dice-face" id="s1-dice-face">🎲</div>
+                            <div class="dice-meta">
+                                <div class="dice-num-line">今回の出目：<strong id="s1-dice-val">-</strong>（累計 <strong id="s1-total-rolls">0</strong> 回）</div>
+                                <div class="formula-chips">
+                                    <span class="formula-chip">DNCL: <code>乱数(1, 6)</code></span>
+                                    <span class="formula-chip">表計算: <code>=INT(RAND()*6)+1</code></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="btn-row-compact">
+                            <button type="button" id="btn-s1-roll1" class="btn-primary pulse-cta">🎲 1回振る（トレース）</button>
+                            <button type="button" id="btn-s1-roll10" class="btn-indigo">🎲 +10回</button>
+                            <button type="button" id="btn-s1-roll100" class="btn-indigo">⚡ +100回</button>
+                            <button type="button" id="btn-s1-reset" class="btn-secondary">🔄 リセット</button>
+                        </div>
+
+                        <div class="code-box">
+                            <div class="code-head">📜 DNCL ライブ実行トレース</div>
+                            <pre class="dncl-pre"><code id="s1-dncl-code"></code></pre>
+                            <div class="trace-log" id="s1-trace-log">▶「1回振る」または「+10回」を押して、配列のどの箱が増えるか観察しよう！</div>
+                        </div>
+                    </div>
+
+                    <div class="panel-box">
+                        <div class="panel-title">📦 配列 <code>度数</code>（要素数 7：添字 0〜6）</div>
+                        <p class="mini-note">※添字 <code>0</code> を空けることで、出目 <code>1〜6</code> をそのまま <code>度数[出目]</code> の添字にできる！</p>
+                        <div class="array-bars-grid" id="s1-array-grid"></div>
+                        <div class="mission-note" id="s1-mission-hint">🎯 <strong>任務：</strong>サイコロを合計 <strong>10回以上</strong> 振って、配列 <code>度数[1]〜[6]</code> の集計を確認しよう！</div>
+                    </div>
+                </div>
+
+                <div id="s1-quiz-wrap" class="quiz-box" style="display:none;">
+                    <p class="quiz-prompt" id="s1-quiz-prompt"></p>
+                    <div class="choice-list" id="s1-quiz-opts"></div>
+                </div>
+
+                <div id="s1-feedback" class="feedback-box"></div>
+                <div class="btn-row" id="s1-next-row" style="display:none;">
+                    <button type="button" id="btn-to-shrine2" class="btn-primary pulse-cta">📊 弐ノ勝負（2個の和＆大数の法則）へ →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 祈祷②：サイコロ2個の和 ＆ 大数の法則ラボ ========== -->
+        <section id="screen-shrine2" class="screen">
+            <div class="shrine-card">
+                <div class="phase-head">
+                    <span class="phase-tag">弐ノ勝負 // SHRINE 02</span>
+                    <h2 class="phase-title">サイコロ2個の和 ＆ 大数の法則ラボ（教科書p.180 例題4）</h2>
+                    <span class="phase-sub-badge">10回 vs 10,000回の収束体験</span>
+                </div>
+
+                <div class="talk-strip miko">
+                    <img src="./avatar_daikon.jpg" alt="だいこん巫女">
+                    <div>
+                        <div class="talk-meta">🥬 だいこん巫女</div>
+                        <p class="talk-text">サイコロを2個振った<strong>和（2〜12）</strong>を10回だけ振るとガタガタだけど、1,000回→10,000回と増やすと<strong>金色の理論値ピラミッド</strong>に吸い付く大根！</p>
+                    </div>
+                </div>
+
+                <div class="btn-row-compact" style="margin-bottom:10px;">
+                    <button type="button" id="btn-s2-add10" class="btn-secondary">🎲 +10回</button>
+                    <button type="button" id="btn-s2-add100" class="btn-indigo">🎲 +100回</button>
+                    <button type="button" id="btn-s2-add1000" class="btn-primary pulse-cta">⚡ +1,000回（大数の法則）</button>
+                    <button type="button" id="btn-s2-add10000" class="btn-gold">🔥 +10,000回</button>
+                    <button type="button" id="btn-s2-reset" class="btn-secondary">🔄 リセット</button>
+                </div>
+
+                <div class="stat-grid-4">
+                    <div class="stat-tile"><span>総試行回数 N</span><strong id="s2-n">0 回</strong></div>
+                    <div class="stat-tile"><span>和=7 の実測割合</span><strong id="s2-p7">-</strong></div>
+                    <div class="stat-tile gold-tile"><span>和=7 の理論確率</span><strong>16.7% (6/36)</strong></div>
+                    <div class="stat-tile"><span>理論値との最大ズレ</span><strong id="s2-err">-</strong></div>
+                </div>
+
+                <div class="canvas-box">
+                    <canvas id="canvas-s2-hist" width="660" height="270"></canvas>
+                </div>
+
+                <div class="mission-note" id="s2-mission-hint">🎯 <strong>任務：</strong>合計 <strong>1,000回以上</strong> 振って、実測の朱色バーが金色の理論ピラミッドに収束する様子を観測しよう！</div>
+
+                <div id="s2-quiz-wrap" class="quiz-box" style="display:none;">
+                    <p class="quiz-prompt" id="s2-quiz-prompt"></p>
+                    <div class="choice-list" id="s2-quiz-opts"></div>
+                </div>
+
+                <div id="s2-feedback" class="feedback-box"></div>
+                <div class="btn-row" id="s2-next-row" style="display:none;">
+                    <button type="button" id="btn-to-shrine3" class="btn-primary pulse-cta">🎁 参ノ勝負（ガチャ確率の罠ラボ）へ →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 祈祷③：ガチャ確率の罠ラボ ========== -->
+        <section id="screen-shrine3" class="screen">
+            <div class="shrine-card">
+                <div class="phase-head">
+                    <span class="phase-tag">参ノ勝負 // SHRINE 03</span>
+                    <h2 class="phase-title">アイテムくじ・ガチャ確率の罠（教科書p.181 例題5）</h2>
+                    <span class="phase-sub-badge">1% × 100連 ＝ 100% のウソを暴け</span>
+                </div>
+
+                <div class="talk-strip miko">
+                    <img src="./avatar_daikon.jpg" alt="だいこん巫女">
+                    <div>
+                        <div class="talk-meta">🥬 だいこん巫女</div>
+                        <p class="talk-text">「当選確率 1% のレアを 100回引けば絶対1回は当たるはず！」と信じる参拝客1,000人に、一斉に100連ガチャを引かせる大根…</p>
+                    </div>
+                </div>
+
+                <div class="preset-bar" id="s3-preset-group">
+                    <button type="button" class="seg-btn active" data-p="0.01" data-n="100">🔥 1% × 100連（教科書例題5）</button>
+                    <button type="button" class="seg-btn" data-p="0.05" data-n="10">🎯 5% × 10連（定番問題）</button>
+                    <button type="button" class="seg-btn" data-p="0.02" data-n="50">✨ 2% × 50連</button>
+                </div>
+
+                <div class="btn-row-compact" style="margin:10px 0;">
+                    <button type="button" id="btn-s3-run" class="btn-primary pulse-cta">🎁 参拝客 1,000人で一斉ガチャ実験！</button>
+                </div>
+
+                <div class="stat-grid-4">
+                    <div class="stat-tile"><span>設定条件</span><strong id="s3-cond">1% × 100連</strong></div>
+                    <div class="stat-tile ok-tile"><span>1回以上当選（実測）</span><strong id="s3-hit">-</strong></div>
+                    <div class="stat-tile ng-tile"><span>0回＝爆死（実測）</span><strong id="s3-zero">-</strong></div>
+                    <div class="stat-tile gold-tile"><span>理論当選率 1-(1-p)ⁿ</span><strong id="s3-theory">63.4%</strong></div>
+                </div>
+
+                <div class="canvas-box">
+                    <canvas id="canvas-s3-gacha" width="660" height="240"></canvas>
+                </div>
+
+                <div id="s3-quiz-wrap" class="quiz-box" style="display:none;">
+                    <p class="quiz-prompt" id="s3-quiz-prompt"></p>
+                    <div class="choice-list" id="s3-quiz-opts"></div>
+                </div>
+
+                <div id="s3-feedback" class="feedback-box"></div>
+                <div class="btn-row" id="s3-next-row" style="display:none;">
+                    <button type="button" id="btn-to-shrine4" class="btn-primary pulse-cta">🎯 肆ノ勝負（モンテカルロ法・円周率π）へ →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 祈祷④：モンテカルロ法・円周率 π 推計ラボ ========== -->
+        <section id="screen-shrine4" class="screen">
+            <div class="shrine-card">
+                <div class="phase-head">
+                    <span class="phase-tag">肆ノ勝負 // SHRINE 04</span>
+                    <h2 class="phase-title">モンテカルロ法による円周率 π の推計（教科書p.182〜183）</h2>
+                    <span class="phase-sub-badge">1/4円散布 ＆ 収束グラフ</span>
+                </div>
+
+                <div class="talk-strip">
+                    <img src="./avatar_guji.jpg" alt="白猫宮司">
+                    <div>
+                        <div class="talk-meta">⛩️ 白猫宮司</div>
+                        <p class="talk-text">一辺 1 の正方形へランダムに点 <code>(x, y)</code> を投げまくるニャ！半径 1 の 1/4円内（<code>x² + y² ≦ 1</code>）に入った割合を <strong>4倍</strong> すると円周率 π になるニャ！</p>
+                    </div>
+                </div>
+
+                <div class="btn-row-compact" style="margin-bottom:10px;">
+                    <button type="button" id="btn-s4-add10" class="btn-secondary">🎯 +10点</button>
+                    <button type="button" id="btn-s4-add100" class="btn-indigo">🎯 +100点</button>
+                    <button type="button" id="btn-s4-add1000" class="btn-primary pulse-cta">⚡ +1,000点</button>
+                    <button type="button" id="btn-s4-add5000" class="btn-gold">🔥 +5,000点</button>
+                    <button type="button" id="btn-s4-reset" class="btn-secondary">🔄 リセット</button>
+                </div>
+
+                <div class="stat-grid-4">
+                    <div class="stat-tile"><span>総点数 N</span><strong id="s4-total">0</strong></div>
+                    <div class="stat-tile ok-tile"><span>円内点数 cnt</span><strong id="s4-inside">0</strong></div>
+                    <div class="stat-tile gold-tile"><span>推計 π (4×cnt÷N)</span><strong id="s4-pi">-</strong></div>
+                    <div class="stat-tile"><span>真値 3.14159 との差</span><strong id="s4-diff">-</strong></div>
+                </div>
+
+                <div class="monte-grid">
+                    <div class="canvas-box">
+                        <div class="canvas-cap">🎯 1/4円 的あて盤面（赤＝円内 / 藍＝円外）</div>
+                        <canvas id="canvas-s4-board" width="320" height="320"></canvas>
+                        <div class="monte-last-pt" id="s4-last-pt">最新点：ボタンを押して点を散布しよう！</div>
+                    </div>
+                    <div class="canvas-box">
+                        <div class="canvas-cap">📈 試行回数 N と推計 π の収束グラフ</div>
+                        <canvas id="canvas-s4-conv" width="440" height="320"></canvas>
+                        <div class="monte-last-pt">公式：<code>cnt / N ≒ π / 4</code> → <code>π ≒ 4 × cnt / N</code></div>
+                    </div>
+                </div>
+
+                <div class="mission-note" id="s4-mission-hint">🎯 <strong>任務：</strong>合計 <strong>1,000点以上</strong> 散布して、推計 π が真値 <code>3.14159</code> へ近づく様子を確認しよう！</div>
+
+                <div id="s4-quiz-wrap" class="quiz-box" style="display:none;">
+                    <p class="quiz-prompt" id="s4-quiz-prompt"></p>
+                    <pre class="dncl-pre" id="s4-quiz-code-wrap" style="display:none;"><code id="s4-quiz-code"></code></pre>
+                    <div class="choice-list" id="s4-quiz-opts"></div>
+                </div>
+
+                <div id="s4-feedback" class="feedback-box"></div>
+                <div class="btn-row" id="s4-next-row" style="display:none;">
+                    <button type="button" id="btn-to-shrine5" class="btn-primary pulse-cta">🎓 伍ノ決戦（豪運宮司 昇進試験8問）へ →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 祈祷⑤：共通テスト実戦・豪運宮司 昇進試験 ========== -->
+        <section id="screen-shrine5" class="screen">
+            <div class="shrine-card">
+                <div class="phase-head">
+                    <span class="phase-tag">伍ノ決戦 // FINAL DUEL</span>
+                    <h2 class="phase-title">共通テスト実戦・電脳サイコロ神社 昇進試験</h2>
+                    <span class="phase-sub-badge" id="s5-mode-badge">全8問・真剣勝負</span>
+                </div>
+
+                <div id="exam-question-area">
+                    <div class="exam-progress-bar">
+                        <span id="exam-progress-text">第 1 問 / 全 8 問</span>
+                        <span id="exam-score-text">今回正解：0 / 8</span>
+                    </div>
+                    <div class="exam-q-card">
+                        <span class="exam-tag" id="exam-q-tag">Q1</span>
+                        <p class="exam-q-text" id="exam-q-text"></p>
+                        <pre class="dncl-pre" id="exam-q-code-wrap" style="display:none;"><code id="exam-q-code"></code></pre>
+                        <div class="choice-list" id="exam-q-opts"></div>
+                        <div id="exam-q-feedback" class="feedback-box"></div>
+                        <div class="btn-row" id="exam-next-row" style="display:none; margin-top:12px;">
+                            <button type="button" id="btn-exam-next" class="btn-primary">次の問題へ →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="exam-summary-area" style="display:none;">
+                    <div class="exam-summary-box">
+                        <h3 id="exam-summary-title">採点完了！</h3>
+                        <p id="exam-summary-desc"></p>
+                        <div class="btn-row" id="exam-summary-btns"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== クリア画面：御朱印風認定証 ＆ あいことば ========== -->
+        <section id="screen-clear" class="screen">
+            <div class="shrine-card title-cabinet">
+                <div class="title-marquee">
+                    <span>🏆 勝負あり！ // VICTORY</span>
+                    <span>称号：豪運宮司 免許皆伝</span>
+                </div>
+
+                <div class="clear-banner-wrap">
+                    <img src="./clear_shrine.jpg" alt="サイコロ神社 豪運成就！">
+                </div>
+
+                <div class="title-head">
+                    <h1>🏆 確率の神域を完全掌握！豪運宮司 認定</h1>
+                    <p class="title-sub">乱数・大数の法則・余事象・モンテカルロ法をすべて一閃したニャ！こたつで甘酒を飲むニャ…</p>
+                </div>
+
+                <div class="goshuin-sheet">
+                    <div class="goshuin-mark">電脳神社<br>豪運認定</div>
+                    <h3 class="goshuin-title">📜 電脳サイコロ神社・実験御朱印帳</h3>
+                    <table class="goshuin-table">
+                        <tbody>
+                            <tr><th>壱ノ祈祷 乱数＆配列</th><td><code>乱数(1, 6)</code> ／ 要素数7（添字0未使用）で <code>度数[出目]</code> 集計マスター</td></tr>
+                            <tr><th>弐ノ祈祷 大数の法則</th><td id="clear-s2-stat">2個のサイコロ和（最頻7＝16.7%）の理論ピラミッド収束を立証</td></tr>
+                            <tr><th>参ノ祈祷 ガチャの罠</th><td id="clear-s3-stat">余事象 <code>1 - (1 - p)ⁿ</code> で 1%×100連≒63.4%・5%×10連≒40.1% を論破</td></tr>
+                            <tr><th>肆ノ祈祷 モンテカルロ法</th><td id="clear-s4-stat">円内判定 <code>x² + y² ≦ 1</code> と <code>π ≒ 4 × cnt ÷ N</code> で円周率を推計！</td></tr>
+                            <tr><th>伍ノ決戦 昇進試験</th><td id="clear-exam-stat">全8問コンプリート！</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="passcode-card">
+                    <div class="passcode-head">📩 Google Classroom の解答欄に以下の「あいことば」を貼り付けて提出してください。</div>
+                    <div class="passcode-row">
+                        <div class="passcode-val" id="keyword-val">モンテカルロ法で賽銭を1万回投げて円周率に祈る猫</div>
+                        <button type="button" id="btn-copy-keyword" class="btn-copy">📋 コピーする</button>
+                    </div>
+                    <div class="passcode-toast" id="copy-toast"></div>
+                </div>
+
+                <div class="btn-row">
+                    <button type="button" id="btn-replay-exam" class="btn-secondary">🔁 昇進試験をもう一度解く</button>
+                    <button type="button" id="btn-back-title" class="btn-primary">⛩️ 境内（表紙）に戻る</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        BGM: 魔王魂
+    </footer>
+
+    <script src="./lego-ui.js"></script>
+    <script src="./main.js"></script>
+</body>
+</html>

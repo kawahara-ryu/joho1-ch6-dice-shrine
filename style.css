@@ -1,0 +1,1341 @@
+/* ============================================================================
+   サイコロ神社の豪運猫 — 『サムライスピリッツ／月華の剣士』風 和風アーケードUI
+   墨黒 × 漆朱 × 金箔フレーム × 豪運（怒り）ゲージ × 筆文字カットイン
+   ============================================================================ */
+
+/* 合字バグ完全撲滅（<= >= != 記号化防止：全CSS最上部必須） */
+*, *::before, *::after {
+    font-variant-ligatures: none !important;
+    font-feature-settings: "liga" 0, "calt" 0 !important;
+    box-sizing: border-box;
+}
+
+:root {
+    --sumi-deep: #0B0910;
+    --sumi-panel: #16111E;
+    --sumi-card: #1F1829;
+    --paper: #FFFDF9;
+    --paper-alt: #F6EFE2;
+    --ink: #111827;
+    --ink-light: #F8FAFC;
+    --muted: #6B7280;
+    --vermilion: #DC2626;
+    --vermilion-dark: #991B1B;
+    --vermilion-glow: rgba(220, 38, 38, 0.45);
+    --vermilion-soft: #FEE2E2;
+    --indigo: #172554;
+    --indigo-mid: #1E3A8A;
+    --gold: #D97706;
+    --gold-bright: #F59E0B;
+    --gold-hot: #FDE047;
+    --gold-soft: #FEF3C7;
+    --jade: #15803D;
+    --jade-soft: #DCFCE7;
+    --font-main: 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', sans-serif;
+    --font-brush: 'Shippori Mincho', 'Yu Mincho', serif;
+    --font-pixel: 'DotGothic16', monospace;
+    --font-mono: 'JetBrains Mono', monospace;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-main);
+    color: var(--ink-light);
+    background-color: var(--sumi-deep);
+    background-image:
+        repeating-linear-gradient(
+            45deg,
+            rgba(245, 158, 11, 0.04) 0px,
+            rgba(245, 158, 11, 0.04) 2px,
+            transparent 2px,
+            transparent 22px
+        ),
+        radial-gradient(circle at 15% 10%, rgba(220, 38, 38, 0.22), transparent 44%),
+        radial-gradient(circle at 85% 90%, rgba(245, 158, 11, 0.16), transparent 45%);
+    min-height: 100vh;
+    line-height: 1.5;
+    overflow-x: hidden;
+}
+
+code {
+    font-family: var(--font-mono);
+    background: rgba(245, 158, 11, 0.16);
+    color: #B45309;
+    border: 1px solid rgba(217, 119, 6, 0.35);
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-size: 0.9em;
+    font-weight: 800;
+}
+
+.shrine-card.title-cabinet code,
+.passcode-card code {
+    color: #FDE047;
+    background: rgba(245, 158, 11, 0.2);
+}
+
+.goshuin-sheet code {
+    color: #991B1B;
+    background: #FEF3C7;
+    border-color: rgba(217, 119, 6, 0.5);
+}
+
+/* ===== 漆黒＆金箔 鳥居アーケードヘッダー ===== */
+.app-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: linear-gradient(180deg, #130B18 0%, #0A070F 100%);
+    color: #FFFFFF;
+    border-bottom: 3px solid var(--gold-bright);
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.65);
+}
+
+.torii-ribbon {
+    background: linear-gradient(90deg, #7F1D1D 0%, var(--vermilion) 50%, #7F1D1D 100%);
+    color: var(--gold-hot);
+    text-align: center;
+    font-family: var(--font-pixel);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    padding: 3px 8px;
+    border-bottom: 1.5px solid var(--gold-bright);
+}
+
+.header-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 7px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.brand-area {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.brand-badge {
+    font-family: var(--font-brush);
+    background: var(--vermilion);
+    color: var(--gold-hot);
+    border: 1.5px solid var(--gold-bright);
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+
+.brand-title {
+    font-family: var(--font-brush);
+    font-size: 1.12rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: #FFFFFF;
+    text-shadow: 2px 2px 0 #7F1D1D;
+}
+
+.header-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.ctrl-btn {
+    font-family: var(--font-main);
+    font-size: 0.76rem;
+    font-weight: 900;
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 2px solid rgba(245, 158, 11, 0.55);
+    background: rgba(255, 255, 255, 0.08);
+    color: #FFFFFF;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.ctrl-btn:hover { background: rgba(245, 158, 11, 0.22); }
+.ctrl-btn.is-on { background: var(--jade); border-color: #86EFAC; }
+.ctrl-btn.tora-btn { background: var(--gold-bright); color: var(--ink); border-color: #FEF08A; }
+
+/* ===== サムスピ風「豪運（怒り）ゲージ」HUD ===== */
+.rage-hud-strip {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 4px 14px 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-top: 1px dashed rgba(245, 158, 11, 0.28);
+}
+
+.rage-meter-block {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1 1 280px;
+    min-width: 0;
+}
+
+.rage-label {
+    font-family: var(--font-brush);
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--gold-hot);
+    white-space: nowrap;
+}
+
+.rage-label.max {
+    color: #FF4D6D;
+    text-shadow: 0 0 10px var(--vermilion-glow);
+}
+
+.rage-track {
+    flex: 1 1 130px;
+    height: 11px;
+    background: #1C121D;
+    border: 2px solid var(--gold-bright);
+    transform: skewX(-16deg);
+    overflow: hidden;
+}
+
+.rage-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #F59E0B 0%, #EA580C 55%, #DC2626 100%);
+    transition: width 0.3s ease;
+}
+
+.rage-fill.max {
+    background: linear-gradient(90deg, #FDE047 0%, #EF4444 50%, #FDE047 100%);
+    box-shadow: 0 0 12px var(--vermilion-glow);
+}
+
+.rage-pct {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: var(--gold-hot);
+    min-width: 36px;
+}
+
+.rage-stats-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.duel-chip {
+    font-family: var(--font-pixel);
+    font-size: 0.74rem;
+    padding: 2px 9px;
+    border-radius: 4px;
+    background: #211528;
+    border: 1.5px solid var(--gold-bright);
+    color: var(--gold-hot);
+}
+
+.duel-chip.combo {
+    background: rgba(220, 38, 38, 0.28);
+    border-color: #FCA5A5;
+    color: #FFE4E6;
+}
+
+/* 五番勝負ステッパー */
+.stepper-bar {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 14px 7px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+.stepper-bar::-webkit-scrollbar { display: none; }
+
+.step-pill {
+    flex: 1 0 auto;
+    font-family: var(--font-main);
+    font-size: 0.75rem;
+    font-weight: 900;
+    padding: 4px 10px;
+    border-radius: 5px;
+    border: 1.5px solid rgba(245, 158, 11, 0.38);
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.85);
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.step-pill.active {
+    background: linear-gradient(90deg, var(--vermilion-dark), var(--vermilion));
+    color: var(--gold-hot);
+    border-color: var(--gold-hot);
+}
+
+.step-pill.done {
+    background: rgba(21, 128, 61, 0.45);
+    border-color: #86EFAC;
+    color: #DCFCE7;
+}
+
+.step-pill:disabled {
+    opacity: 0.36;
+    cursor: not-allowed;
+}
+
+/* ===== 筆文字「一閃！／勝負あり！」横斬り＆朱印カットイン ===== */
+.goshuin-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.18s ease;
+    background: rgba(11, 9, 16, 0.35);
+}
+
+.goshuin-overlay.show { opacity: 1; }
+
+.slash-banner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: linear-gradient(90deg, #09060D 0%, #7F1D1D 45%, #09060D 100%);
+    border-top: 4px solid var(--gold-hot);
+    border-bottom: 4px solid var(--gold-hot);
+    padding: 16px 34px;
+    box-shadow: 0 0 36px var(--vermilion-glow);
+    max-width: 94vw;
+}
+
+.slash-sub {
+    font-family: var(--font-pixel);
+    font-size: 0.78rem;
+    color: var(--gold-hot);
+    writing-mode: vertical-rl;
+    letter-spacing: 0.14em;
+    border-right: 2px solid rgba(253, 224, 71, 0.5);
+    padding-right: 8px;
+}
+
+.slash-main {
+    font-family: var(--font-brush);
+    font-size: clamp(1.5rem, 4.2vw, 2.5rem);
+    font-weight: 800;
+    color: #FFFFFF;
+    letter-spacing: 0.1em;
+    text-shadow: 3px 3px 0 #7F1D1D, 0 0 18px rgba(253, 224, 71, 0.55);
+}
+
+.goshuin-seal {
+    width: 66px;
+    height: 66px;
+    flex-shrink: 0;
+    border: 4px double #FCA5A5;
+    border-radius: 8px;
+    background: var(--vermilion);
+    color: #FFFDF9;
+    font-family: var(--font-brush);
+    font-size: 0.92rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1.15;
+    transform: rotate(-8deg);
+}
+
+/* ===== メインレイアウト ===== */
+.app-main {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 12px 14px 28px;
+}
+
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* 実験・試験画面カード：外枠は漆黒＆金箔、内面は和紙ホワイトで抜群の視認性！ */
+.shrine-card {
+    background: var(--paper);
+    color: var(--ink);
+    border: 3.5px solid var(--gold-bright);
+    border-radius: 14px;
+    box-shadow: 0 0 0 2px #09060D, 0 10px 30px rgba(0, 0, 0, 0.55);
+    padding: 16px;
+    margin-bottom: 14px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* タイトル＆クリア画面は重厚な漆黒サムスピ筐体カード */
+.shrine-card.title-cabinet {
+    background: linear-gradient(180deg, #191122 0%, #0E0A14 100%);
+    color: var(--ink-light);
+    border: 3.5px solid var(--gold-bright);
+    box-shadow: 0 0 0 2px #000000, 0 10px 34px rgba(0, 0, 0, 0.7), 0 0 26px rgba(220, 38, 38, 0.22);
+}
+
+.title-marquee {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #09060E;
+    border: 2px solid var(--vermilion);
+    border-radius: 6px;
+    padding: 5px 12px;
+    margin-bottom: 10px;
+    font-family: var(--font-pixel);
+    font-size: 0.76rem;
+    color: var(--gold-hot);
+}
+
+.phase-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 9px;
+    margin-bottom: 11px;
+    border-bottom: 2.5px dashed rgba(153, 27, 27, 0.35);
+}
+
+.phase-tag {
+    font-family: var(--font-brush);
+    background: linear-gradient(90deg, #7F1D1D, var(--vermilion));
+    color: var(--gold-hot);
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 5px;
+    border: 1.5px solid var(--gold-bright);
+}
+
+.phase-title {
+    font-family: var(--font-brush);
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--vermilion-dark);
+}
+
+.phase-sub-badge {
+    background: var(--gold-soft);
+    color: #92400E;
+    border: 1.5px solid var(--gold-bright);
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 0.73rem;
+    font-weight: 900;
+}
+
+/* ===== タイトル画面（PC 1280×800 1画面収まり最適化） ===== */
+.title-head {
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.title-head h1 {
+    font-family: var(--font-brush);
+    margin: 0 0 4px;
+    font-size: clamp(1.6rem, 3.8vw, 2.25rem);
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    background: linear-gradient(180deg, #FEF08A 0%, #F59E0B 55%, #DC2626 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 3px 0 #2A0912);
+}
+
+.title-sub {
+    margin: 0;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #E5E7EB;
+}
+
+.title-split {
+    display: grid;
+    grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+    gap: 16px;
+    align-items: center;
+}
+
+.hero-banner-wrap {
+    width: 100%;
+    max-width: 420px;
+    border: 3px solid var(--gold-bright);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 5px 5px 0 #7F1D1D, 0 0 22px rgba(245, 158, 11, 0.25);
+    margin: 0 auto;
+    background: #09060E;
+    aspect-ratio: 16 / 9;
+    position: relative;
+}
+
+.hero-banner-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.hero-overlay-tag {
+    position: absolute;
+    bottom: 7px;
+    left: 7px;
+    background: rgba(11, 9, 16, 0.9);
+    color: var(--gold-hot);
+    border: 1.5px solid var(--gold-bright);
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 0.7rem;
+    font-weight: 900;
+}
+
+.title-info-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.duo-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.char-bubble {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 2px solid rgba(245, 158, 11, 0.55);
+    border-radius: 10px;
+    padding: 8px 10px;
+}
+
+.char-bubble.miko {
+    background: rgba(220, 38, 38, 0.14);
+    border-color: rgba(248, 113, 113, 0.6);
+}
+
+.char-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 8px;
+    border: 2px solid var(--gold-bright);
+    object-fit: cover;
+    flex-shrink: 0;
+    background: #FFFFFF;
+}
+
+.char-name {
+    font-size: 0.8rem;
+    font-weight: 900;
+    color: var(--gold-hot);
+    margin-bottom: 2px;
+}
+
+.char-line {
+    margin: 0;
+    font-size: 0.79rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #F3F4F6;
+}
+
+.phase-map-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.phase-map-item {
+    background: #120C1A;
+    border: 1.5px solid rgba(245, 158, 11, 0.5);
+    border-radius: 8px;
+    padding: 6px 4px;
+    text-align: center;
+    font-size: 0.7rem;
+    font-weight: 800;
+    line-height: 1.28;
+    color: #FEF3C7;
+}
+
+.phase-map-item span {
+    display: block;
+    font-size: 1.05rem;
+    margin-bottom: 2px;
+}
+
+/* ===== 吹き出しストリップ（実験画面内） ===== */
+.talk-strip {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    background: var(--paper-alt);
+    border: 2.5px solid var(--ink);
+    border-left: 6px solid var(--vermilion);
+    border-radius: 10px;
+    padding: 9px 12px;
+    margin-bottom: 11px;
+}
+
+.talk-strip.miko {
+    background: #EFF6FF;
+    border-color: var(--indigo-mid);
+    border-left: 6px solid var(--indigo);
+}
+
+.talk-strip img {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    border: 2px solid var(--ink);
+    object-fit: cover;
+    flex-shrink: 0;
+    background: #FFFFFF;
+}
+
+.talk-meta {
+    font-size: 0.78rem;
+    font-weight: 900;
+    color: var(--vermilion-dark);
+}
+
+.talk-text {
+    margin: 2px 0 0;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+/* ===== ボタン共通（脈動はbox-shadowのみ・transform:scale厳禁） ===== */
+.btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.btn-row-compact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+}
+
+.btn-primary, .btn-indigo, .btn-gold, .btn-secondary {
+    font-family: var(--font-main);
+    font-size: 0.86rem;
+    font-weight: 900;
+    padding: 9px 15px;
+    border-radius: 8px;
+    border: 2.5px solid #111827;
+    box-shadow: 3px 3px 0 #111827;
+    cursor: pointer;
+    transition: opacity 0.15s, background 0.15s;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--vermilion) 0%, #B91C1C 100%);
+    color: #FEF08A;
+    border-color: var(--gold-bright);
+}
+.btn-primary:hover:not(:disabled) { opacity: 0.92; }
+.btn-indigo { background: var(--indigo); color: #FFFFFF; }
+.btn-indigo:hover:not(:disabled) { background: var(--indigo-mid); }
+.btn-gold { background: linear-gradient(135deg, #FDE047, #F59E0B); color: var(--ink); }
+.btn-secondary { background: #FFFFFF; color: var(--ink); }
+.btn-secondary:hover:not(:disabled) { background: var(--paper-alt); }
+.btn-primary:disabled, .btn-indigo:disabled, .btn-gold:disabled { opacity: 0.45; cursor: not-allowed; }
+
+@keyframes pulseRing {
+    0%, 100% { box-shadow: 3px 3px 0 #111827, 0 0 0 0 rgba(220, 38, 38, 0.55); }
+    50% { box-shadow: 3px 3px 0 #111827, 0 0 0 8px rgba(220, 38, 38, 0); }
+}
+
+.pulse-cta { animation: pulseRing 1.6s infinite; }
+
+/* ===== パネル・グリッド・KPI ===== */
+.two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    align-items: start;
+}
+
+.panel-box {
+    background: #FFFFFF;
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    padding: 12px;
+    min-width: 0;
+}
+
+.panel-title {
+    font-size: 0.89rem;
+    font-weight: 900;
+    color: var(--vermilion-dark);
+    margin-bottom: 4px;
+}
+
+.mini-note {
+    margin: 0 0 9px;
+    font-size: 0.77rem;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.mission-note {
+    margin-top: 10px;
+    background: var(--gold-soft);
+    border: 2px dashed var(--gold);
+    border-radius: 8px;
+    padding: 8px 11px;
+    font-size: 0.83rem;
+    font-weight: 800;
+    color: #78350F;
+}
+
+.stat-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.stat-tile {
+    background: #FFFFFF;
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+    padding: 7px 9px;
+    text-align: center;
+}
+
+.stat-tile span {
+    display: block;
+    font-size: 0.71rem;
+    font-weight: 800;
+    color: var(--muted);
+}
+
+.stat-tile strong {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 1.04rem;
+    font-weight: 800;
+    color: var(--indigo);
+    margin-top: 2px;
+}
+
+.stat-tile.ok-tile { background: var(--jade-soft); border-color: var(--jade); }
+.stat-tile.ok-tile strong { color: #14532D; }
+.stat-tile.ng-tile { background: var(--vermilion-soft); border-color: var(--vermilion); }
+.stat-tile.ng-tile strong { color: var(--vermilion-dark); }
+.stat-tile.gold-tile { background: var(--gold-soft); border-color: var(--gold-bright); }
+.stat-tile.gold-tile strong { color: #92400E; }
+
+/* ===== 祈祷①：サイコロ・DNCL・配列カウンター ===== */
+.dice-stage {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    background: var(--paper-alt);
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    padding: 9px 11px;
+    margin-bottom: 9px;
+}
+
+.dice-face {
+    width: 58px;
+    height: 58px;
+    border-radius: 10px;
+    background: #FFFFFF;
+    border: 2.5px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--vermilion);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.3rem;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.dice-num-line {
+    font-size: 0.9rem;
+    font-weight: 800;
+    margin-bottom: 4px;
+}
+
+.dice-num-line strong {
+    font-family: var(--font-mono);
+    color: var(--vermilion);
+    font-size: 1.06rem;
+}
+
+.formula-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.formula-chip {
+    font-size: 0.73rem;
+    font-weight: 800;
+    background: #FFFFFF;
+    border: 1.5px solid var(--indigo);
+    border-radius: 6px;
+    padding: 2px 6px;
+}
+
+.code-box {
+    margin-top: 9px;
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+    overflow: hidden;
+    background: #0F172A;
+    color: #F8FAFC;
+}
+
+.code-head {
+    background: #7F1D1D;
+    color: var(--gold-hot);
+    font-size: 0.73rem;
+    font-weight: 900;
+    padding: 4px 10px;
+    border-bottom: 1.5px solid rgba(253, 224, 71, 0.3);
+}
+
+.dncl-pre {
+    margin: 0;
+    padding: 10px 12px;
+    background: #0F172A;
+    color: #F8FAFC;
+    font-family: var(--font-mono);
+    font-size: 0.83rem;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow-x: auto;
+    border-radius: 8px;
+}
+
+.code-box .dncl-pre { border-radius: 0; }
+.dncl-pre code { background: transparent; border: none; padding: 0; color: inherit; font-weight: 600; }
+.dncl-kw { color: #38BDF8; font-weight: 800; }
+.dncl-op { color: #FBBF24; font-weight: 800; }
+.dncl-num { color: #F472B6; font-weight: 800; }
+.dncl-blank {
+    background: #F59E0B;
+    color: #111827;
+    padding: 0 5px;
+    border-radius: 4px;
+    font-weight: 900;
+}
+.dncl-line-active {
+    display: inline-block;
+    width: 100%;
+    background: rgba(245, 158, 11, 0.22);
+    border-left: 3px solid var(--gold-bright);
+    padding-left: 6px;
+}
+
+.trace-log {
+    background: #1E293B;
+    color: #FDE68A;
+    font-size: 0.77rem;
+    font-weight: 700;
+    padding: 7px 10px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.2);
+}
+
+.array-bars-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 5px;
+    align-items: end;
+    min-height: 162px;
+    padding: 8px 6px;
+    background: var(--paper-alt);
+    border: 1.5px solid #CBD5E1;
+    border-radius: 8px;
+}
+
+.arr-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.arr-count {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--indigo);
+}
+
+.arr-track {
+    width: 100%;
+    height: 96px;
+    background: #E2E8F0;
+    border: 1.5px solid var(--ink);
+    border-radius: 5px;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+}
+
+.arr-fill {
+    width: 100%;
+    background: var(--indigo-mid);
+    transition: height 0.2s ease, background 0.2s ease;
+}
+
+.arr-col.is-hit .arr-fill { background: var(--vermilion); }
+.arr-col.is-unused .arr-track { background: repeating-linear-gradient(45deg, #E5E7EB, #E5E7EB 5px, #F3F4F6 5px, #F3F4F6 10px); }
+
+.arr-idx {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 2px 3px;
+    border-radius: 5px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--ink);
+    width: 100%;
+    text-align: center;
+}
+
+.arr-col.is-unused .arr-idx {
+    background: #E5E7EB;
+    color: #6B7280;
+    font-size: 0.63rem;
+}
+
+.arr-col.is-hit .arr-idx {
+    background: var(--gold-soft);
+    border-color: var(--vermilion);
+    color: var(--vermilion-dark);
+}
+
+/* ===== キャンバス ＆ プリセット（白和紙背景でグラフ視認性100%保証） ===== */
+.canvas-box {
+    background: #FFFFFF;
+    border: 2.5px solid var(--gold);
+    border-radius: 10px;
+    padding: 9px;
+    text-align: center;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.canvas-box canvas {
+    width: 100%;
+    max-width: 660px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border-radius: 6px;
+}
+
+#canvas-s4-board {
+    max-width: 320px;
+}
+
+#canvas-s4-conv {
+    max-width: 440px;
+}
+
+.canvas-cap {
+    font-size: 0.79rem;
+    font-weight: 900;
+    color: var(--vermilion-dark);
+    margin-bottom: 6px;
+}
+
+.preset-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.seg-btn {
+    font-family: var(--font-main);
+    font-size: 0.81rem;
+    font-weight: 800;
+    padding: 7px 11px;
+    border-radius: 8px;
+    border: 2px solid var(--ink);
+    background: #FFFFFF;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.seg-btn.active {
+    background: #7F1D1D;
+    color: var(--gold-hot);
+    border-color: var(--gold-bright);
+}
+
+.monte-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: 12px;
+    align-items: start;
+}
+
+.monte-last-pt {
+    margin-top: 6px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    word-break: break-word;
+}
+
+/* ===== クイズ＆フィードバック ===== */
+.quiz-box {
+    margin-top: 12px;
+    background: var(--paper-alt);
+    border: 2.5px solid var(--vermilion-dark);
+    border-radius: 10px;
+    padding: 12px 14px;
+}
+
+.quiz-prompt {
+    margin: 0 0 9px;
+    font-size: 0.89rem;
+    font-weight: 800;
+    color: var(--ink);
+}
+
+.choice-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.choice-btn {
+    width: 100%;
+    text-align: left;
+    font-family: var(--font-main);
+    font-size: 0.87rem;
+    font-weight: 800;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 2px solid var(--ink);
+    background: #FFFFFF;
+    color: var(--ink);
+    cursor: pointer;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.choice-btn:hover:not(:disabled) {
+    background: var(--gold-soft);
+    border-color: var(--gold);
+}
+
+.choice-btn.correct {
+    background: var(--jade-soft);
+    border-color: var(--jade);
+    color: #14532D;
+}
+
+.choice-btn.wrong {
+    background: var(--vermilion-soft);
+    border-color: var(--vermilion);
+    color: var(--vermilion-dark);
+}
+
+.choice-btn:disabled { cursor: default; }
+
+.feedback-box {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 13px;
+    border-radius: 8px;
+    border: 2px solid var(--ink);
+    font-size: 0.85rem;
+    font-weight: 800;
+    line-height: 1.55;
+}
+
+.feedback-box.show { display: block; }
+.feedback-box.ok { background: var(--jade-soft); border-color: var(--jade); color: #14532D; }
+.feedback-box.ng { background: var(--vermilion-soft); border-color: var(--vermilion); color: var(--vermilion-dark); }
+
+/* ===== 昇進試験8問 ===== */
+.exam-progress-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(90deg, #1E1126, #7F1D1D);
+    color: var(--gold-hot);
+    border: 2px solid var(--gold-bright);
+    border-radius: 8px;
+    padding: 8px 14px;
+    margin-bottom: 12px;
+    font-family: var(--font-pixel);
+    font-size: 0.82rem;
+}
+
+.exam-q-card {
+    background: #FFFFFF;
+    border: 2.5px solid var(--ink);
+    border-radius: 10px;
+    padding: 14px 16px;
+}
+
+.exam-tag {
+    display: inline-block;
+    background: var(--vermilion);
+    color: var(--gold-hot);
+    border-radius: 5px;
+    padding: 2px 8px;
+    font-size: 0.74rem;
+    font-weight: 900;
+    margin-bottom: 6px;
+}
+
+.exam-q-text {
+    margin: 0 0 10px;
+    font-size: 0.93rem;
+    font-weight: 800;
+    line-height: 1.58;
+}
+
+.exam-summary-box {
+    text-align: center;
+    background: var(--paper-alt);
+    border: 2.5px solid var(--ink);
+    border-radius: 12px;
+    padding: 18px;
+}
+
+/* ===== クリア画面（御朱印認定証＆あいことば） ===== */
+.clear-banner-wrap {
+    width: 100%;
+    max-width: 440px;
+    border: 3px solid var(--gold-bright);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 5px 5px 0 #7F1D1D;
+    margin: 0 auto 12px;
+    aspect-ratio: 16 / 9;
+}
+
+.clear-banner-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.goshuin-sheet {
+    position: relative;
+    background: #FFFEF9;
+    color: var(--ink);
+    border: 3px solid var(--gold-bright);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin: 12px 0;
+}
+
+.goshuin-mark {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 58px;
+    height: 58px;
+    border-radius: 8px;
+    border: 3px double var(--vermilion);
+    color: var(--vermilion);
+    font-family: var(--font-brush);
+    font-size: 0.68rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1.15;
+    transform: rotate(-8deg);
+    background: rgba(255, 253, 249, 0.92);
+}
+
+.goshuin-title {
+    font-family: var(--font-brush);
+    margin: 0 0 10px;
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--vermilion-dark);
+}
+
+.goshuin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+}
+
+.goshuin-table th, .goshuin-table td {
+    border: 1.5px solid #CBD5E1;
+    padding: 6px 9px;
+    text-align: left;
+}
+
+.goshuin-table th {
+    background: #7F1D1D;
+    color: var(--gold-hot);
+    width: 34%;
+    font-weight: 800;
+}
+
+.passcode-card {
+    background: #140D1B;
+    color: #FFFFFF;
+    border: 3px dashed var(--gold-bright);
+    border-radius: 12px;
+    padding: 13px 15px;
+    margin: 14px 0;
+    text-align: center;
+}
+
+.passcode-head {
+    font-size: 0.83rem;
+    font-weight: 800;
+    color: var(--gold-hot);
+    margin-bottom: 9px;
+}
+
+.passcode-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.passcode-val {
+    background: #09060E;
+    border: 2px solid var(--vermilion);
+    border-radius: 8px;
+    padding: 9px 14px;
+    font-size: 0.96rem;
+    font-weight: 900;
+    color: #FFFFFF;
+    user-select: all;
+}
+
+.btn-copy {
+    font-family: var(--font-main);
+    font-size: 0.86rem;
+    font-weight: 900;
+    padding: 9px 16px;
+    border-radius: 8px;
+    border: 2px solid #FFFFFF;
+    background: var(--gold-bright);
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.btn-copy.copied { background: var(--jade); color: #FFFFFF; }
+
+.passcode-toast {
+    margin-top: 6px;
+    min-height: 1.2em;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: #86EFAC;
+}
+
+/* 虎の巻モーダル調和 */
+.lego-modal-window {
+    background: var(--paper) !important;
+    border: 3px solid var(--gold-bright) !important;
+    color: var(--ink) !important;
+}
+
+.lego-modal-header {
+    background: #7F1D1D !important;
+    border-bottom: 2px solid var(--gold-bright) !important;
+}
+
+.tora-card {
+    background: #FFFFFF;
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+}
+
+.tora-card h4 {
+    margin: 0 0 6px;
+    font-size: 0.92rem;
+    color: var(--vermilion-dark);
+}
+
+.tora-card p, .tora-card li {
+    font-size: 0.84rem;
+    line-height: 1.55;
+}
+
+.tora-formula {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-weight: 800;
+    background: var(--gold-soft);
+    border: 1.5px solid var(--gold-bright);
+    border-radius: 6px;
+    padding: 1px 7px;
+}
+
+.app-footer {
+    text-align: center;
+    padding: 10px 14px 20px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: #9CA3AF;
+}
+
+/* ===== レスポンシブ（スマホ390px横溢れ0px保証） ===== */
+@media (max-width: 820px) {
+    .title-split, .two-col, .monte-grid { grid-template-columns: 1fr; }
+    .stat-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .phase-map-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 460px) {
+    .app-main { padding: 10px 10px 24px; }
+    .shrine-card { padding: 13px 11px; }
+    .brand-title { font-size: 0.92rem; }
+    .brand-badge { display: none; }
+    .ctrl-btn { padding: 4px 8px; font-size: 0.72rem; }
+    .phase-map-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hero-overlay-tag { font-size: 0.64rem; padding: 3px 7px; bottom: 6px; left: 6px; }
+    .passcode-val { font-size: 0.85rem; word-break: break-word; }
+    .goshuin-table th { width: 38%; font-size: 0.75rem; }
+}
