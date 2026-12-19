@@ -1487,6 +1487,85 @@
         renderExamQ();
     }
 
+    function buildExamVisual(qIdx) {
+        if (qIdx === 0) {
+            return `<svg viewBox="0 0 540 94" role="img" aria-label="乱数0から5をサイコロ1から6へ変換する図">
+                <text x="14" y="18" font-size="11" font-weight="900" fill="#BAE6FD">乱数(0, 5) の6マスをシフトして 1〜6 にする</text>
+                <rect x="20" y="28" width="210" height="24" rx="5" fill="#1E293B" stroke="#38BDF8" stroke-width="1.6"/><text x="125" y="44" font-size="11" font-weight="900" fill="#7DD3FC" text-anchor="middle">0   1   2   3   4   5</text>
+                <text x="270" y="44" font-size="11.5" font-weight="900" fill="#FEF08A" text-anchor="middle">→ +? →</text>
+                <rect x="310" y="28" width="210" height="24" rx="5" fill="#064E3B" stroke="#22C55E" stroke-width="1.6"/><text x="415" y="44" font-size="11" font-weight="900" fill="#86EFAC" text-anchor="middle">1   2   3   4   5   6</text>
+                <text x="270" y="76" font-size="10.5" fill="#CBD5E1" text-anchor="middle">最小値(0→1)・最大値(5→6)が一致する式はどれ？</text>
+            </svg>`;
+        }
+        if (qIdx === 1) {
+            return `<svg viewBox="0 0 540 92" role="img" aria-label="度数集計配列の添字メモリ図">
+                <text x="14" y="18" font-size="11" font-weight="900" fill="#BAE6FD">配列 度数（要素数7：添字 0〜6）</text>
+                <rect x="22" y="30" width="64" height="36" fill="#334155" stroke="#64748B"/><text x="54" y="52" font-size="10" fill="#94A3B8" text-anchor="middle">未使用</text><text x="54" y="80" font-size="10" fill="#94A3B8" text-anchor="middle">[0]</text>
+                <rect x="92" y="30" width="64" height="36" fill="#1E3A8A" stroke="#38BDF8"/><text x="124" y="52" font-size="10.5" font-weight="800" fill="#FFF" text-anchor="middle">1の目</text><text x="124" y="80" font-size="10" fill="#7DD3FC" text-anchor="middle">[1]</text>
+                <rect x="162" y="30" width="64" height="36" fill="#1E3A8A" stroke="#38BDF8"/><text x="194" y="52" font-size="10.5" font-weight="800" fill="#FFF" text-anchor="middle">2の目</text><text x="194" y="80" font-size="10" fill="#7DD3FC" text-anchor="middle">[2]</text>
+                <rect x="232" y="30" width="64" height="36" fill="#1E3A8A" stroke="#38BDF8"/><text x="264" y="52" font-size="10.5" font-weight="800" fill="#FFF" text-anchor="middle">3の目</text><text x="264" y="80" font-size="10" fill="#7DD3FC" text-anchor="middle">[3]</text>
+                <rect x="302" y="30" width="64" height="36" fill="#1E3A8A" stroke="#38BDF8"/><text x="334" y="52" font-size="10.5" font-weight="800" fill="#FFF" text-anchor="middle">4の目</text><text x="334" y="80" font-size="10" fill="#7DD3FC" text-anchor="middle">[4]</text>
+                <rect x="372" y="30" width="64" height="36" fill="#1E3A8A" stroke="#38BDF8"/><text x="404" y="52" font-size="10.5" font-weight="800" fill="#FFF" text-anchor="middle">5の目</text><text x="404" y="80" font-size="10" fill="#7DD3FC" text-anchor="middle">[5]</text>
+                <rect x="442" y="30" width="64" height="36" fill="#1E3A8A" stroke="#38BDF8"/><text x="474" y="52" font-size="10.5" font-weight="800" fill="#FFF" text-anchor="middle">6の目</text><text x="474" y="80" font-size="10" fill="#7DD3FC" text-anchor="middle">[6]</text>
+            </svg>`;
+        }
+        if (qIdx === 2) {
+            return `<svg viewBox="0 0 540 100" role="img" aria-label="サイコロ2個の和の度数分布グラフ">
+                <text x="14" y="18" font-size="11" font-weight="900" fill="#BAE6FD">サイコロ2個の和（36通り）三角形分布</text>
+                <line x1="28" y1="80" x2="512" y2="80" stroke="#64748B" stroke-width="1.5"/>
+                <rect x="38" y="70" width="32" height="10" fill="#38BDF8"/><rect x="80" y="60" width="32" height="20" fill="#38BDF8"/><rect x="122" y="50" width="32" height="30" fill="#38BDF8"/>
+                <rect x="164" y="40" width="32" height="40" fill="#38BDF8"/><rect x="206" y="30" width="32" height="50" fill="#38BDF8"/><rect x="248" y="20" width="32" height="60" fill="#FACC15"/>
+                <rect x="290" y="30" width="32" height="50" fill="#38BDF8"/><rect x="332" y="40" width="32" height="40" fill="#38BDF8"/><rect x="374" y="50" width="32" height="30" fill="#38BDF8"/>
+                <rect x="416" y="60" width="32" height="20" fill="#38BDF8"/><rect x="458" y="70" width="32" height="10" fill="#38BDF8"/>
+                <text x="54" y="93" font-size="9.5" fill="#CBD5E1" text-anchor="middle">2</text><text x="264" y="93" font-size="10" font-weight="900" fill="#FEF08A" text-anchor="middle">?</text><text x="474" y="93" font-size="9.5" fill="#CBD5E1" text-anchor="middle">12</text>
+            </svg>`;
+        }
+        if (qIdx === 3) {
+            return `<svg viewBox="0 0 540 94" role="img" aria-label="大数の法則による相対度数の収束グラフ">
+                <text x="14" y="18" font-size="11" font-weight="900" fill="#BAE6FD">試行回数 N が増えたときの相対度数の推移</text>
+                <line x1="30" y1="50" x2="514" y2="50" stroke="#FACC15" stroke-width="1.8" stroke-dasharray="5 3"/>
+                <text x="488" y="44" font-size="10" font-weight="900" fill="#FEF08A" text-anchor="middle">理論値 1/6</text>
+                <polyline points="36,24 68,78 100,32 140,68 186,40 240,58 300,47 370,51 440,50 510,50" fill="none" stroke="#22D3EE" stroke-width="2.5"/>
+                <text x="64" y="88" font-size="9.5" fill="#94A3B8" text-anchor="middle">N=10</text>
+                <text x="260" y="88" font-size="9.5" fill="#94A3B8" text-anchor="middle">N=500</text>
+                <text x="470" y="88" font-size="9.5" fill="#86EFAC" text-anchor="middle">N=10,000</text>
+            </svg>`;
+        }
+        if (qIdx === 4) {
+            return `<svg viewBox="0 0 540 84" role="img" aria-label="乱数1から100で当選確率5%を表すバー図">
+                <text x="14" y="18" font-size="11" font-weight="900" fill="#BAE6FD">乱数(1, 100) 全体100マスの区間分け</text>
+                <rect x="20" y="30" width="52" height="28" fill="#16A34A" stroke="#FFF" stroke-width="1.5"/><text x="46" y="48" font-size="10" font-weight="900" fill="#FFF" text-anchor="middle">5%</text>
+                <rect x="72" y="30" width="448" height="28" fill="#334155" stroke="#FFF" stroke-width="1.5"/><text x="296" y="48" font-size="10.5" font-weight="900" fill="#E2E8F0" text-anchor="middle">ハズレ 95%</text>
+                <text x="20" y="73" font-size="10" fill="#FACC15">1</text><text x="72" y="73" font-size="10" font-weight="900" fill="#86EFAC" text-anchor="middle">5</text><text x="514" y="73" font-size="10" fill="#CBD5E1" text-anchor="end">100</text>
+            </svg>`;
+        }
+        if (qIdx === 5) {
+            return `<svg viewBox="0 0 540 86" role="img" aria-label="ガチャ100回の余事象バー図">
+                <text x="14" y="18" font-size="11" font-weight="900" fill="#BAE6FD">確率1%のくじを100回引く（全体確率 = 1）</text>
+                <rect x="20" y="30" width="318" height="28" fill="#22C55E" stroke="#FFF" stroke-width="1.5"/><text x="179" y="48" font-size="11" font-weight="900" fill="#03060C" text-anchor="middle">少なくとも1回当選（余事象）</text>
+                <rect x="338" y="30" width="182" height="28" fill="#EF4444" stroke="#FFF" stroke-width="1.5"/><text x="429" y="48" font-size="10.5" font-weight="900" fill="#FFF" text-anchor="middle">100回全部ハズレ (0.99)^100</text>
+                <text x="270" y="75" font-size="10" fill="#FEF08A" text-anchor="middle">1 − (全部ハズレ確率) ＝ ？</text>
+            </svg>`;
+        }
+        if (qIdx === 6) {
+            return `<svg viewBox="0 0 540 112" role="img" aria-label="モンテカルロ法1/4円プロット図">
+                <rect x="32" y="12" width="88" height="88" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.8"/>
+                <path d="M 32 100 L 120 100 A 88 88 0 0 0 32 12 Z" fill="#0284C7" fill-opacity="0.5" stroke="#22D3EE" stroke-width="2"/>
+                <circle cx="52" cy="82" r="3" fill="#86EFAC"/><circle cx="70" cy="60" r="3" fill="#86EFAC"/><circle cx="48" cy="40" r="3" fill="#86EFAC"/>
+                <circle cx="102" cy="28" r="3" fill="#FCA5A5"/><circle cx="110" cy="44" r="3" fill="#FCA5A5"/>
+                <rect x="148" y="18" width="370" height="76" rx="8" fill="#0A145A" stroke="#FACC15" stroke-width="1.6"/>
+                <text x="333" y="44" font-size="11.5" font-weight="900" fill="#FEF08A" text-anchor="middle">1×1の正方形面積＝1 / 1/4円の面積＝π÷4</text>
+                <text x="333" y="70" font-size="11" font-weight="800" fill="#BAE6FD" text-anchor="middle">cnt ÷ N ≒ π ÷ 4  →  π ≒ ？</text>
+            </svg>`;
+        }
+        return `<svg viewBox="0 0 540 88" role="img" aria-label="確定的モデルと確率的モデルの比較図">
+            <rect x="14" y="14" width="246" height="60" rx="8" fill="#1E293B" stroke="#38BDF8" stroke-width="1.6"/>
+            <text x="137" y="37" font-size="11.5" font-weight="900" fill="#7DD3FC" text-anchor="middle">確定的モデル</text><text x="137" y="57" font-size="10" fill="#CBD5E1" text-anchor="middle">毎回同じ結果（数式で確定）</text>
+            <rect x="280" y="14" width="246" height="60" rx="8" fill="#1E293B" stroke="#FACC15" stroke-width="1.6"/>
+            <text x="403" y="37" font-size="11.5" font-weight="900" fill="#FEF08A" text-anchor="middle">確率的モデル</text><text x="403" y="57" font-size="10" fill="#CBD5E1" text-anchor="middle">乱数でブレる→多数回試行が重要</text>
+        </svg>`;
+    }
+
     function renderExamQ() {
         const qIdx = exam.queue[exam.pos];
         const q = EXAM_QUESTIONS[qIdx];
@@ -1497,6 +1576,17 @@
         setText('exam-score-text', `今回正解：${exam.correctInRun} / ${exam.queue.length}`);
         setText('exam-q-tag', `Q${qIdx + 1}：${q.tag}`);
         setText('exam-q-text', q.text);
+        const qTextEl = $id('exam-q-text');
+        if (qTextEl && qTextEl.parentNode) {
+            let visEl = document.getElementById('exam-q-visual');
+            if (!visEl) {
+                visEl = document.createElement('div');
+                visEl.id = 'exam-q-visual';
+                visEl.className = 'exam-q-visual';
+                qTextEl.insertAdjacentElement('afterend', visEl);
+            }
+            visEl.innerHTML = buildExamVisual(qIdx);
+        }
         hideFeedback('exam-q-feedback');
 
         const cw = $id('exam-q-code-wrap');
